@@ -162,11 +162,11 @@ jobs:
           @echo off
           call "$vcvars" -vcvars_ver=14.44 || exit /b 1
           cd /d "%GITHUB_WORKSPACE%\tdesktop\Telegram" || exit /b 1
-          call configure.bat x64 -D TDESKTOP_API_ID=1 -D TDESKTOP_API_HASH=00000000000000000000000000000000 || exit /b 1
+          call configure.bat x64 -D TDESKTOP_API_ID=1 -D TDESKTOP_API_HASH=00000000000000000000000000000000 -D CMAKE_DISABLE_PRECOMPILE_HEADERS=ON || exit /b 1
           cd /d "%GITHUB_WORKSPACE%\tdesktop" || exit /b 1
           rem Serial compile-only build. Keep Release ABI and definitions, disable costly optimization.
           rem _CL_ appends these switches after the generated compiler options.
-          set "_CL_=/MP1 /Od /GL-"
+          set "_CL_=/MP1 /Od /GL- /Y-"
           set "CL_MPCount=1"
           set "UseMultiToolTask=false"
           set "MSBUILDDISABLENODEREUSE=1"
